@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>PlateLog</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PlateLog">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#151815">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #151815; min-height: 100vh;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #plate-log-root { border-radius: 0 !important; border: none !important; width: 100%; min-height: 100vh; }
+</style>
+</head>
+<body>
+
+<script>
+  window.storage = {
+    get: async function(key, shared){
+      const raw = localStorage.getItem('platelog:' + key);
+      if (raw === null) throw new Error('not found');
+      return { key: key, value: raw, shared: !!shared };
+    },
+    set: async function(key, value, shared){
+      localStorage.setItem('platelog:' + key, value);
+      return { key: key, value: value, shared: !!shared };
+    },
+    delete: async function(key, shared){
+      localStorage.removeItem('platelog:' + key);
+      return { key: key, deleted: true, shared: !!shared };
+    },
+    list: async function(prefix, shared){
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if (k.startsWith('platelog:' + (prefix || ''))){
+          keys.push(k.replace('platelog:', ''));
+        }
+      }
+      return { keys: keys, prefix: prefix, shared: !!shared };
+    }
+  };
+</script>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap');
+
+  #plate-log-root {
+    --bg: #151815;
+    --surface: #1F231F;
+    --surface-alt: #262B25;
+    --border: #383D34;
+    --accent: #D9A441;
+    --accent-2: #B8452F;
+    --protein: #7FA37A;
+    --text: #EDE8DC;
+    --text-muted: #8D9289;
+    --danger: #C1502E;
+
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    border-radius: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  #plate-log-root * { box-sizing: border-box; }
+
+  .pl-header { padding: 20px 22px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pl-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+  .pl-title span { color: var(--accent); }
+  .pl-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .pl-header-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .pl-header-btns button { background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 8px; padding: 6px 9px; font-size: 10.5px; cursor: pointer; font-family: 'Inter', sans-serif; letter-spacing: 0.02em; white-space: nowrap; }
+  .pl-header-btns button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .pl-week-nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; border-bottom: 1px solid var(--border); }
+  .pl-week-nav button { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .pl-week-nav button:hover { border-color: var(--accent); }
+  .pl-week-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); }
+
+  .pl-days { display: grid; grid-template-columns: repeat(7, 1fr); padding: 14px 16px; gap: 6px; border-bottom: 1px solid var(--border); }
+  .pl-day-pill { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 8px 2px; text-align: center; cursor: pointer; color: var(--text-muted); display: flex; flex-direction: column; gap: 2px; }
+  .pl-day-pill .d { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .pl-day-pill .n { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text); }
+  .pl-day-pill.active { background: var(--accent); border-color: var(--accent); }
+  .pl-day-pill.active .d, .pl-day-pill.active .n { color: #1a1a1a; }
+  .pl-day-pill .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--protein); margin: 2px auto 0; opacity: 0; }
+  .pl-day-pill.has-entries .dot { opacity: 1; }
+  .pl-day-pill.active .dot { background: #1a1a1a; }
+
+  .pl-gauges { padding: 18px 22px 6px; display: flex; flex-direction: column; gap: 14px; }
+  .pl-gauge-row { display: flex; flex-direction: column; gap: 5px; }
+  .pl-gauge-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .pl-gauge-name { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+  .pl-gauge-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  .pl-track { height: 8px; background: var(--surface-alt); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+  .pl-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
+  .pl-fill.cal { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+  .pl-fill.pro { background: var(--protein); }
+  .pl-planned-note { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+  .pl-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 18px 22px 8px; }
+  .pl-entries { padding: 0 22px 8px; display: flex; flex-direction: column; gap: 8px; min-height: 40px; }
+  .pl-empty { color: var(--text-muted); font-size: 13px; padding: 10px 0 4px; }
+
+  .pl-entry { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; }
+  .pl-entry.checked { border-color: var(--protein); background: rgba(127,163,122,0.08); }
+  .pl-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border); background: transparent; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--protein); font-size: 12px; }
+  .pl-entry.checked .pl-check { border-color: var(--protein); background: var(--protein); color: #14170f; }
+  .pl-entry-name { flex: 1; font-size: 13px; }
+  .pl-entry-name .macro { display: block; font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-top: 1px; }
+  .pl-qty { display: flex; align-items: center; gap: 6px; }
+  .pl-qty button { width: 20px; height: 20px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; font-size: 12px; line-height: 1; }
+  .pl-qty span { font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 18px; text-align: center; }
+  .pl-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 15px; padding: 0 2px; }
+  .pl-del:hover { color: var(--danger); }
+
+  .pl-add-btn { margin: 6px 22px 20px; padding: 11px; border-radius: 10px; border: 1px dashed var(--border); background: none; color: var(--accent); font-size: 13px; cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500; width: calc(100% - 44px); }
+  .pl-add-btn:hover { border-color: var(--accent); background: rgba(217,164,65,0.06); }
+
+  .pl-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: flex-end; justify-content: center; z-index: 50; }
+  .pl-modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px 16px 0 0; width: 100%; max-width: 720px; max-height: 82vh; overflow-y: auto; padding: 20px; padding-bottom: 28px; }
+  .pl-modal-title { font-family: 'Oswald', sans-serif; font-size: 16px; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 14px; }
+
+  .pl-search { width: 100%; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 13px; font-family: 'Inter', sans-serif; margin-bottom: 10px; }
+  .pl-cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 4px; }
+  .pl-cat-chip { flex-shrink: 0; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-muted); border-radius: 20px; padding: 6px 12px; font-size: 11px; cursor: pointer; white-space: nowrap; }
+  .pl-cat-chip.active { background: var(--accent); border-color: var(--accent); color: #1a1a1a; font-weight: 600; }
+
+  .pl-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; max-height: 340px; overflow-y: auto; }
+  .pl-preset { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: left; cursor: pointer; color: var(--text); }
+  .pl-preset:hover { border-color: var(--accent); }
+  .pl-preset .n { font-size: 12.5px; font-weight: 500; }
+  .pl-preset .m { font-size: 10px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-top: 2px; }
+
+  .pl-custom-form { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .pl-custom-form input { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 13px; font-family: 'Inter', sans-serif; }
+  .pl-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pl-submit { background: var(--accent); border: none; border-radius: 8px; padding: 11px; color: #1a1a1a; font-weight: 600; font-size: 13px; cursor: pointer; width: 100%; }
+  .pl-close { text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 14px; cursor: pointer; }
+
+  .pl-settings-form { display: flex; flex-direction: column; gap: 12px; }
+  .pl-settings-form label { font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+  .pl-settings-form input { width: 100%; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 13px; }
+
+  .pl-summary-day { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .pl-summary-label { width: 40px; font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+  .pl-summary-bars { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .pl-summary-track { height: 6px; background: var(--surface-alt); border-radius: 3px; overflow: hidden; border: 1px solid var(--border); }
+  .pl-summary-fill.cal { background: linear-gradient(90deg, var(--accent-2), var(--accent)); height: 100%; }
+  .pl-summary-fill.pro { background: var(--protein); height: 100%; }
+  .pl-summary-nums { font-size: 9.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+  .pl-summary-avg { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+  .pl-summary-avg b { color: var(--accent); }
+</style>
+
+<div id="plate-log-root">
+  <div class="pl-header">
+    <div>
+      <p class="pl-title">Plate<span>Log</span></p>
+      <p class="pl-subtitle">Weekly diet aur calorie tracker</p>
+    </div>
+    <div class="pl-header-btns">
+      <button id="pl-summary-open">WEEK SUMMARY</button>
+      <button id="pl-settings-open">TARGETS</button>
+    </div>
+  </div>
+
+  <div class="pl-week-nav">
+    <button id="pl-week-prev">‹</button>
+    <div class="pl-week-label" id="pl-week-label">—</div>
+    <button id="pl-week-next">›</button>
+  </div>
+
+  <div class="pl-days" id="pl-days"></div>
+
+  <div class="pl-gauges">
+    <div class="pl-gauge-row">
+      <div class="pl-gauge-top"><span class="pl-gauge-name">Calories</span><span class="pl-gauge-val" id="pl-cal-val">0 / 0</span></div>
+      <div class="pl-track"><div class="pl-fill cal" id="pl-cal-fill" style="width:0%"></div></div>
+    </div>
+    <div class="pl-gauge-row">
+      <div class="pl-gauge-top"><span class="pl-gauge-name">Protein</span><span class="pl-gauge-val" id="pl-pro-val">0g / 0g</span></div>
+      <div class="pl-track"><div class="pl-fill pro" id="pl-pro-fill" style="width:0%"></div></div>
+    </div>
+    <div class="pl-planned-note" id="pl-planned-note"></div>
+  </div>
+
+  <p class="pl-section-label">Aaj ka plan</p>
+  <div class="pl-entries" id="pl-entries"></div>
+  <button class="pl-add-btn" id="pl-add-open">+ Khana add karo</button>
+</div>
+
+<script>
+(function(){
+  const root = document.getElementById('plate-log-root');
+
+  const FOODS = [
+    {cat:'Roti/Chawal', name:'Roti', cal:120, protein:3},
+    {cat:'Roti/Chawal', name:'Naan', cal:260, protein:8},
+    {cat:'Roti/Chawal', name:'Paratha', cal:210, protein:4},
+    {cat:'Roti/Chawal', name:'Chawal (1 bowl)', cal:200, protein:4},
+    {cat:'Roti/Chawal', name:'Biryani (1 plate)', cal:450, protein:18},
+    {cat:'Roti/Chawal', name:'Pulao (1 plate)', cal:350, protein:10},
+    {cat:'Daal/Salan', name:'Daal (1 bowl)', cal:150, protein:9},
+    {cat:'Daal/Salan', name:'Sabzi (1 bowl)', cal:100, protein:3},
+    {cat:'Daal/Salan', name:'Aloo sabzi (1 bowl)', cal:150, protein:3},
+    {cat:'Daal/Salan', name:'Chicken karahi (1 plate)', cal:400, protein:30},
+    {cat:'Daal/Salan', name:'Nihari (1 bowl)', cal:450, protein:25},
+    {cat:'Daal/Salan', name:'Haleem (1 bowl)', cal:350, protein:18},
+    {cat:'Daal/Salan', name:'Gosht salan (1 bowl)', cal:300, protein:20},
+    {cat:'Dairy', name:'Dahi (1 bowl)', cal:90, protein:5},
+    {cat:'Dairy', name:'Lassi (1 glass)', cal:150, protein:6},
+    {cat:'Dairy', name:'Doodh (1 glass)', cal:150, protein:8},
+    {cat:'Dairy', name:'Paneer (100g)', cal:260, protein:18},
+    {cat:'Dairy', name:'Cheese slice', cal:70, protein:4},
+    {cat:'Protein', name:'Chicken breast (100g)', cal:165, protein:31},
+    {cat:'Protein', name:'Mutton/gosht (100g)', cal:250, protein:26},
+    {cat:'Protein', name:'Fish (100g)', cal:140, protein:22},
+    {cat:'Protein', name:'Ubla anda', cal:70, protein:6},
+    {cat:'Protein', name:'Anda fry', cal:90, protein:6},
+    {cat:'Protein', name:'Keema (100g)', cal:250, protein:20},
+    {cat:'Snacks/Fruit', name:'Banana', cal:105, protein:1},
+    {cat:'Snacks/Fruit', name:'Seb (apple)', cal:95, protein:1},
+    {cat:'Snacks/Fruit', name:'Chana (100g)', cal:164, protein:9},
+    {cat:'Snacks/Fruit', name:'Peanuts (mutthi)', cal:170, protein:7},
+    {cat:'Snacks/Fruit', name:'Dry fruits (mutthi)', cal:160, protein:5},
+    {cat:'Snacks/Fruit', name:'Peanut butter (1 tbsp)', cal:95, protein:4},
+    {cat:'Snacks/Fruit', name:'Samosa', cal:130, protein:3},
+    {cat:'Snacks/Fruit', name:'Pakora (4-5 pcs)', cal:200, protein:4},
+    {cat:'Gym/Fitness', name:'Whey (1 scoop)', cal:120, protein:24},
+    {cat:'Gym/Fitness', name:'Oats (1 bowl cooked)', cal:150, protein:5},
+    {cat:'Gym/Fitness', name:'Mass gainer (1 scoop)', cal:300, protein:20},
+    {cat:'Gym/Fitness', name:'PB sandwich', cal:350, protein:12},
+    {cat:'Gym/Fitness', name:'Sattu (1 glass)', cal:180, protein:10},
+    {cat:'Gym/Fitness', name:'Chana chaat (boiled)', cal:200, protein:11},
+    {cat:'Fast Food', name:'Zinger burger', cal:500, protein:20},
+    {cat:'Fast Food', name:'Beef burger', cal:450, protein:25},
+    {cat:'Fast Food', name:'Shawarma', cal:400, protein:20},
+    {cat:'Fast Food', name:'Pizza (1 slice)', cal:285, protein:12},
+    {cat:'Fast Food', name:'French fries (medium)', cal:340, protein:4},
+    {cat:'Fast Food', name:'Fried chicken piece', cal:250, protein:20},
+    {cat:'Fast Food', name:'Cold drink (1 can)', cal:140, protein:0},
+  ];
+  const CATEGORIES = ['All', ...Array.from(new Set(FOODS.map(f=>f.cat)))];
+  let activeCat = 'All';
+  let searchTerm = '';
+
+  let settings = {calorieTarget: 3000, proteinTarget: 140};
+  let weekBase = startOfWeek(new Date());
+  let selectedDate = fmtDate(new Date());
+  let entriesCache = {};
+
+  function startOfWeek(d){ const date = new Date(d); const day = (date.getDay() + 6) % 7; date.setDate(date.getDate() - day); date.setHours(0,0,0,0); return date; }
+  function fmtDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function addDays(d, n){ const r = new Date(d); r.setDate(r.getDate()+n); return r; }
+  function shortLabel(d){ return d.toLocaleDateString('en-US',{month:'short', day:'numeric'}); }
+  const DOW = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
+
+  async function loadSettings(){
+    try { const res = await window.storage.get('settings'); if (res && res.value) settings = JSON.parse(res.value); }
+    catch(e) {}
+  }
+  async function saveSettings(){
+    try { await window.storage.set('settings', JSON.stringify(settings)); }
+    catch(e) { console.error('settings save failed', e); }
+  }
+  async function loadDay(date){
+    if (entriesCache[date]) return entriesCache[date];
+    try { const res = await window.storage.get('day:'+date); entriesCache[date] = res && res.value ? JSON.parse(res.value) : []; }
+    catch(e) { entriesCache[date] = []; }
+    return entriesCache[date];
+  }
+  async function saveDay(date){
+    try { await window.storage.set('day:'+date, JSON.stringify(entriesCache[date] || [])); }
+    catch(e) { console.error('day save failed', e); }
+  }
+  function computeTotals(entries){
+    let cal=0, protein=0, plannedCal=0, plannedProtein=0;
+    entries.forEach(e=>{
+      const c = e.baseCal * e.qty, p = e.baseProtein * e.qty;
+      plannedCal += c; plannedProtein += p;
+      if (e.checked){ cal += c; protein += p; }
+    });
+    return {cal, protein, plannedCal, plannedProtein};
+  }
+
+  async function renderWeek(){
+    const daysEl = document.getElementById('pl-days');
+    daysEl.innerHTML = '';
+    const dates = [];
+    for (let i=0;i<7;i++){ dates.push(addDays(weekBase, i)); }
+    document.getElementById('pl-week-label').textContent = shortLabel(dates[0]) + ' – ' + shortLabel(dates[6]);
+    for (let i=0;i<7;i++){
+      const d = dates[i]; const ds = fmtDate(d);
+      const entries = await loadDay(ds);
+      const pill = document.createElement('div');
+      pill.className = 'pl-day-pill' + (ds===selectedDate?' active':'') + (entries.length?' has-entries':'');
+      pill.innerHTML = '<span class="d">'+DOW[i]+'</span><span class="n">'+d.getDate()+'</span><span class="dot"></span>';
+      pill.addEventListener('click', ()=>{ selectedDate = ds; renderAll(); });
+      daysEl.appendChild(pill);
+    }
+  }
+
+  async function renderDay(){
+    const entries = await loadDay(selectedDate);
+    const t = computeTotals(entries);
+    document.getElementById('pl-cal-val').innerHTML = t.cal + ' / ' + settings.calorieTarget;
+    document.getElementById('pl-pro-val').innerHTML = t.protein + 'g / ' + settings.proteinTarget + 'g';
+    document.getElementById('pl-cal-fill').style.width = Math.min(100, (t.cal/settings.calorieTarget)*100) + '%';
+    document.getElementById('pl-pro-fill').style.width = Math.min(100, (t.protein/settings.proteinTarget)*100) + '%';
+    document.getElementById('pl-planned-note').textContent = entries.length ? ('Planned (agar sab kha lo): '+t.plannedCal+' cal, '+t.plannedProtein+'g protein') : '';
+
+    const list = document.getElementById('pl-entries');
+    list.innerHTML = '';
+    if (!entries.length){ list.innerHTML = '<div class="pl-empty">Abhi kuch add nahi kiya. Neeche button se khana add karo.</div>'; return; }
+    entries.forEach(e=>{
+      const row = document.createElement('div');
+      row.className = 'pl-entry' + (e.checked ? ' checked' : '');
+      row.innerHTML =
+        '<button class="pl-check">'+(e.checked ? '✓' : '')+'</button>' +
+        '<div class="pl-entry-name">'+e.name+'<span class="macro">'+(e.baseCal*e.qty)+' cal · '+(e.baseProtein*e.qty)+'g protein</span></div>' +
+        '<div class="pl-qty"><button class="pl-qty-minus">−</button><span>'+e.qty+'</span><button class="pl-qty-plus">+</button></div>' +
+        '<button class="pl-del">×</button>';
+      row.querySelector('.pl-check').addEventListener('click', async ()=>{ e.checked = !e.checked; await saveDay(selectedDate); renderAll(); });
+      row.querySelector('.pl-qty-plus').addEventListener('click', async ()=>{ e.qty += 1; await saveDay(selectedDate); renderAll(); });
+      row.querySelector('.pl-qty-minus').addEventListener('click', async ()=>{ if (e.qty > 1) e.qty -= 1; await saveDay(selectedDate); renderAll(); });
+      row.querySelector('.pl-del').addEventListener('click', async ()=>{ entriesCache[selectedDate] = entriesCache[selectedDate].filter(x=>x.id !== e.id); await saveDay(selectedDate); renderAll(); });
+      list.appendChild(row);
+    });
+  }
+
+  async function renderAll(){ await renderWeek(); await renderDay(); }
+
+  document.getElementById('pl-week-prev').addEventListener('click', ()=>{ weekBase = addDays(weekBase, -7); renderAll(); });
+  document.getElementById('pl-week-next').addEventListener('click', ()=>{ weekBase = addDays(weekBase, 7); renderAll(); });
+
+  function filteredFoods(){
+    return FOODS.filter(f=>{
+      const matchesCat = activeCat === 'All' || f.cat === activeCat;
+      const matchesSearch = !searchTerm || f.name.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1;
+      return matchesCat && matchesSearch;
+    });
+  }
+  function renderPresetGrid(container){
+    const items = filteredFoods();
+    container.innerHTML = items.map(function(p){
+      const idx = FOODS.indexOf(p);
+      return '<button class="pl-preset" data-idx="'+idx+'"><div class="n">'+p.name+'</div><div class="m">'+p.cal+' cal · '+p.protein+'g</div></button>';
+    }).join('') || '<div class="pl-empty">Kuch nahi mila, custom item neeche add karo.</div>';
+    container.querySelectorAll('.pl-preset').forEach(function(btn){
+      btn.addEventListener('click', async function(){
+        const p = FOODS[btn.dataset.idx];
+        const entries = await loadDay(selectedDate);
+        entries.push({id: Date.now()+Math.random(), name: p.name, baseCal: p.cal, baseProtein: p.protein, qty: 1, checked: false});
+        await saveDay(selectedDate);
+        document.querySelector('.pl-overlay').remove();
+        renderAll();
+      });
+    });
+  }
+
+  document.getElementById('pl-add-open').addEventListener('click', ()=>{
+    activeCat = 'All'; searchTerm = '';
+    const overlay = document.createElement('div');
+    overlay.className = 'pl-overlay';
+    overlay.innerHTML =
+      '<div class="pl-modal">' +
+        '<p class="pl-modal-title">Khana add karo</p>' +
+        '<input type="text" class="pl-search" id="pl-search-input" placeholder="Food dhoondo...">' +
+        '<div class="pl-cats" id="pl-cats">' +
+          CATEGORIES.map(function(c){ return '<button class="pl-cat-chip'+(c==='All'?' active':'')+'" data-cat="'+c+'">'+c+'</button>'; }).join('') +
+        '</div>' +
+        '<div class="pl-presets" id="pl-presets"></div>' +
+        '<div class="pl-custom-form">' +
+          '<input type="text" id="pl-custom-name" placeholder="Custom item ka naam">' +
+          '<div class="pl-row2">' +
+            '<input type="number" id="pl-custom-cal" placeholder="Calories">' +
+            '<input type="number" id="pl-custom-protein" placeholder="Protein (g)">' +
+          '</div>' +
+          '<button class="pl-submit" id="pl-custom-submit">Add karo</button>' +
+        '</div>' +
+        '<div class="pl-close" id="pl-modal-close">Band karo</div>' +
+      '</div>';
+    root.appendChild(overlay);
+    renderPresetGrid(overlay.querySelector('#pl-presets'));
+
+    overlay.querySelector('#pl-search-input').addEventListener('input', function(ev){
+      searchTerm = ev.target.value;
+      renderPresetGrid(overlay.querySelector('#pl-presets'));
+    });
+    overlay.querySelectorAll('.pl-cat-chip').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        activeCat = chip.dataset.cat;
+        overlay.querySelectorAll('.pl-cat-chip').forEach(function(c){ c.classList.remove('active'); });
+        chip.classList.add('active');
+        renderPresetGrid(overlay.querySelector('#pl-presets'));
+      });
+    });
+    overlay.querySelector('#pl-custom-submit').addEventListener('click', async function(){
+      const name = document.getElementById('pl-custom-name').value.trim();
+      const cal = parseFloat(document.getElementById('pl-custom-cal').value) || 0;
+      const protein = parseFloat(document.getElementById('pl-custom-protein').value) || 0;
+      if (!name) return;
+      const entries = await loadDay(selectedDate);
+      entries.push({id: Date.now()+Math.random(), name: name, baseCal: cal, baseProtein: protein, qty: 1, checked: false});
+      await saveDay(selectedDate);
+      overlay.remove();
+      renderAll();
+    });
+    overlay.querySelector('#pl-modal-close').addEventListener('click', function(){ overlay.remove(); });
+    overlay.addEventListener('click', function(ev){ if (ev.target === overlay) overlay.remove(); });
+  });
+
+  document.getElementById('pl-settings-open').addEventListener('click', ()=>{
+    const overlay = document.createElement('div');
+    overlay.className = 'pl-overlay';
+    overlay.innerHTML =
+      '<div class="pl-modal">' +
+        '<p class="pl-modal-title">Daily Targets</p>' +
+        '<div class="pl-settings-form">' +
+          '<div><label>Calorie target</label><input type="number" id="pl-set-cal" value="'+settings.calorieTarget+'"></div>' +
+          '<div><label>Protein target (g)</label><input type="number" id="pl-set-pro" value="'+settings.proteinTarget+'"></div>' +
+          '<button class="pl-submit" id="pl-set-save">Save karo</button>' +
+        '</div>' +
+        '<div class="pl-close" id="pl-set-close">Band karo</div>' +
+      '</div>';
+    root.appendChild(overlay);
+    overlay.querySelector('#pl-set-save').addEventListener('click', async ()=>{
+      settings.calorieTarget = parseFloat(document.getElementById('pl-set-cal').value) || settings.calorieTarget;
+      settings.proteinTarget = parseFloat(document.getElementById('pl-set-pro').value) || settings.proteinTarget;
+      await saveSettings(); overlay.remove(); renderAll();
+    });
+    overlay.querySelector('#pl-set-close').addEventListener('click', function(){ overlay.remove(); });
+    overlay.addEventListener('click', function(ev){ if (ev.target === overlay) overlay.remove(); });
+  });
+
+  document.getElementById('pl-summary-open').addEventListener('click', async ()=>{
+    const dates = [];
+    for (let i=0;i<7;i++){ dates.push(addDays(weekBase, i)); }
+    let rows = '';
+    let totalCal = 0, totalPro = 0, daysWithData = 0;
+    for (let i=0;i<7;i++){
+      const ds = fmtDate(dates[i]);
+      const entries = await loadDay(ds);
+      const t = computeTotals(entries);
+      if (t.cal > 0) daysWithData++;
+      totalCal += t.cal; totalPro += t.protein;
+      const calPct = Math.min(100, (t.cal/settings.calorieTarget)*100);
+      const proPct = Math.min(100, (t.protein/settings.proteinTarget)*100);
+      rows += '<div class="pl-summary-day">' +
+          '<div class="pl-summary-label">'+DOW[i]+'</div>' +
+          '<div class="pl-summary-bars">' +
+            '<div class="pl-summary-track"><div class="pl-summary-fill cal" style="width:'+calPct+'%"></div></div>' +
+            '<div class="pl-summary-track"><div class="pl-summary-fill pro" style="width:'+proPct+'%"></div></div>' +
+            '<div class="pl-summary-nums">'+t.cal+' cal · '+t.protein+'g protein</div>' +
+          '</div>' +
+        '</div>';
+    }
+    const avgCal = daysWithData ? Math.round(totalCal/daysWithData) : 0;
+    const avgPro = daysWithData ? Math.round(totalPro/daysWithData) : 0;
+    const overlay = document.createElement('div');
+    overlay.className = 'pl-overlay';
+    overlay.innerHTML =
+      '<div class="pl-modal">' +
+        '<p class="pl-modal-title">Is hafte ka summary</p>' +
+        rows +
+        '<div class="pl-summary-avg">Daily average (jitne din data hai): <b>'+avgCal+' cal</b> · <b>'+avgPro+'g protein</b></div>' +
+        '<div class="pl-close" id="pl-sum-close">Band karo</div>' +
+      '</div>';
+    root.appendChild(overlay);
+    overlay.querySelector('#pl-sum-close').addEventListener('click', function(){ overlay.remove(); });
+    overlay.addEventListener('click', function(ev){ if (ev.target === overlay) overlay.remove(); });
+  });
+
+  (async function init(){ await loadSettings(); await renderAll(); })();
+})();
+</script>
+
+</body>
+</html>
